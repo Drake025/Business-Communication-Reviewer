@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Business Communication Exam - Review</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f7fa; }
+  h2 { color: #2c3e50; text-align: center; font-size: 1.5rem; }
+  #reviewContainer { max-width: 800px; margin: 0 auto; background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  .review-item { text-align: left; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #e2e8f0; }
+  .review-item:last-child { border-bottom: none; }
+  .review-question { font-weight: 600; margin-bottom: 8px; color: #334155; line-height: 1.5; }
+  .review-answer { margin-top: 5px; }
+  .review-correct { color: #059669; font-weight: 600; }
+  .review-wrong { color: #dc2626; font-weight: 600; }
+  .highlight-correct { background: #d1fae5; border-color: #059669 !important; }
+  .highlight-wrong { background: #fee2e2; border-color: #dc2626 !important; }
+  #result { text-align: center; margin-bottom: 20px; font-size: 1.2rem; color: #2c3e50; }
+  .btn-back { display: block; margin: 20px auto; padding: 12px 24px; background: #6366f1; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; text-decoration: none; width: fit-content; min-height: 48px; font-size: 1rem; }
+  .btn-back:hover { background: #4f46e5; }
+
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    #reviewContainer { padding: 1rem; }
+    .review-question { font-size: 0.95rem; }
+    .btn-back { padding: 10px 20px; font-size: 0.95rem; min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<h2>Preliminary Exam – GEELEC 1: Business Communication</h2>
+<h2 id="result"></h2>
+<div id="reviewContainer"></div>
+<button class="btn-back" onclick="shuffleAndBack()">Back to Exam</button>
+
+<script>
+  const answers = {
+    q1: 'b', q2: 'd', q3: 'b', q4: 'c', q5: 'd',
+    q6: 'a', q7: 'c', q8: 'c', q9: 'b', q10: 'c',
+    q11: 'Metacommunication', q12: 'Gregory Bateson', q13: 'Ray Birdwhistell',
+    q14: 'Letterhead', q15: 'Semicolon', q16: 'Posture', q17: 'Encoding',
+    q18: 'Decoding', q19: 'Complimentary close', q20: 'Modified Block',
+    q21: 'T', q22: 'T', q23: 'F', q24: 'F', q25: 'F',
+    q26: 'T', q27: 'T', q28: 'F', q29: 'T', q30: 'T'
+  };
+
+  const questions = [
+    { type: 'radio', name: 'q1', text: 'The Latin word <i>communicare</i> means:', options: [
+      { value: 'b', label: 'To impart or share' },
+      { value: 'a', label: 'To write formally' },
+      { value: 'c', label: 'To persuade' },
+      { value: 'd', label: 'To organize' }
+    ]},
+    { type: 'radio', name: 'q2', text: 'Which of the following is NOT a component of the communication process?', options: [
+      { value: 'd', label: 'Planning' },
+      { value: 'a', label: 'Sender' },
+      { value: 'b', label: 'Channel' },
+      { value: 'c', label: 'Feedback' }
+    ]},
+    { type: 'radio', name: 'q3', text: 'Upward communication refers to:', options: [
+      { value: 'b', label: 'Feedback from subordinates to superiors' },
+      { value: 'a', label: 'Instructions from managers to employees' },
+      { value: 'c', label: 'Communication across departments' },
+      { value: 'd', label: 'External communication with clients' }
+    ]},
+    { type: 'radio', name: 'q4', text: 'Who defined business communication as “administrative communication involving transmission and accurate replication of ideas ensured by feedback”?', options: [
+      { value: 'c', label: 'William G. Scott' },
+      { value: 'a', label: 'Gregory Bateson' },
+      { value: 'b', label: 'Ray Birdwhistell' },
+      { value: 'd', label: 'Northern Michigan University' }
+    ]},
+    { type: 'radio', name: 'q5', text: 'Which business letter format uses a subject line instead of a salutation?', options: [
+      { value: 'd', label: 'Simplified Form' },
+      { value: 'a', label: 'Full Block' },
+      { value: 'b', label: 'Modified Block' },
+      { value: 'c', label: 'Semi Block' }
+    ]},
+    { type: 'radio', name: 'q6', text: 'Which of the following is a benefit of effective communication?', options: [
+      { value: 'a', label: 'Higher productivity' },
+      { value: 'b', label: 'More workplace conflicts' },
+      { value: 'c', label: 'Lower morale' },
+      { value: 'd', label: 'Poor coordination' }
+    ]},
+    { type: 'radio', name: 'q7', text: 'Which type of communication occurs across departments or peers of equal rank?', options: [
+      { value: 'c', label: 'Horizontal' },
+      { value: 'a', label: 'Upward' },
+      { value: 'b', label: 'Downward' },
+      { value: 'd', label: 'External' }
+    ]},
+    { type: 'radio', name: 'q8', text: 'Which of the following is NOT a characteristic of effective business letters?', options: [
+      { value: 'c', label: 'Flowery' },
+      { value: 'a', label: 'Coherent' },
+      { value: 'b', label: 'Concise' },
+      { value: 'd', label: 'Courteous' }
+    ]},
+    { type: 'radio', name: 'q9', text: 'Which punctuation mark is used to introduce a list?', options: [
+      { value: 'b', label: 'Colon' },
+      { value: 'a', label: 'Semicolon' },
+      { value: 'c', label: 'Comma' },
+      { value: 'd', label: 'Apostrophe' }
+    ]},
+    { type: 'radio', name: 'q10', text: 'Which communication type involves suppliers, customers, and investors?', options: [
+      { value: 'c', label: 'External' },
+      { value: 'a', label: 'Upward' },
+      { value: 'b', label: 'Downward' },
+      { value: 'd', label: 'Crosswise' }
+    ]},
+    { type: 'text', name: 'q11', text: 'Type of communication that comments on or provides context for the content being discussed.' },
+    { type: 'text', name: 'q12', text: 'Anthropologist who introduced the concept of “metacommunication.”' },
+    { type: 'text', name: 'q13', text: 'Founder of kinesics communication.' },
+    { type: 'text', name: 'q14', text: 'The part of a business letter that contains the return address and date.' },
+    { type: 'text', name: 'q15', text: 'The punctuation mark used to separate clauses of a compound sentence when not connected by a conjunction.' },
+    { type: 'text', name: 'q16', text: 'The way you sit, stand, or slouch that conveys information about your status or emotions.' },
+    { type: 'text', name: 'q17', text: 'The communication element that involves converting ideas into symbols or words.' },
+    { type: 'text', name: 'q18', text: 'The communication element that involves interpreting the message.' },
+    { type: 'text', name: 'q19', text: 'The short polite remark that ends a business letter.' },
+    { type: 'text', name: 'q20', text: 'The business letter format where paragraphs are indented.' },
+    { type: 'radio', name: 'q21', text: 'Kinesics communication is also popularly known as “body language.”', options: [
+      { value: 'T', label: 'True' },
+      { value: 'F', label: 'False' }
+    ]},
+    { type: 'radio', name: 'q22', text: 'Effective communication leads to higher productivity and better decision-making.', options: [
+      { value: 'T', label: 'True' },
+      { value: 'F', label: 'False' }
+    ]},
+    { type: 'radio', name: 'q23', text: 'Flowery language is encouraged in business writing to impress readers.', options: [
+      { value: 'F', label: 'False' },
+      { value: 'T', label: 'True' }
+    ]},
+    { type: 'radio', name: 'q24', text: 'Proofreading should be done before editing.', options: [
+      { value: 'F', label: 'False' },
+      { value: 'T', label: 'True' }
+    ]},
+    { type: 'radio', name: 'q25', text: 'Titles that follow names are always capitalized.', options: [
+      { value: 'F', label: 'False' },
+      { value: 'T', label: 'True' }
+    ]},
+    { type: 'radio', name: 'q26', text: 'Eye contact can indicate attention, persuasion, and emotional state.', options: [
+      { value: 'T', label: 'True' },
+      { value: 'F', label: 'False' }
+    ]},
+    { type: 'radio', name: 'q27', text: 'Errors in spelling and grammar can obscure meaning and cause misunderstanding.', options: [
+      { value: 'T', label: 'True' },
+      { value: 'F', label: 'False' }
+    ]},
+    { type: 'radio', name: 'q28', text: 'The “You Attitude” emphasizes the sender rather than the reader.', options: [
+      { value: 'F', label: 'False' },
+      { value: 'T', label: 'True' }
+    ]},
+    { type: 'radio', name: 'q29', text: 'Downward communication usually involves instructions from superiors to subordinates.', options: [
+      { value: 'T', label: 'True' },
+      { value: 'F', label: 'False' }
+    ]},
+    { type: 'radio', name: 'q30', text: 'Culture can affect the interpretation of kinesics communication.', options: [
+      { value: 'T', label: 'True' },
+      { value: 'F', label: 'False' }
+    ]}
+  ];
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function shuffleAndBack() {
+    localStorage.setItem('shuffleOnBack', '1');
+    window.location.href = 'index.html';
+  }
+
+  function loadReview() {
+    const userAnswers = JSON.parse(localStorage.getItem('examAnswers') || '{}');
+    let score = 0;
+    const container = document.getElementById('reviewContainer');
+    let html = '';
+
+    for (let i = 0; i < questions.length; i++) {
+      const key = questions[i].name;
+      const q = questions[i];
+      const correctAnswer = answers[key];
+      const selected = (userAnswers[key] || '').toLowerCase();
+      const isCorrect = selected === correctAnswer.toLowerCase();
+      if (isCorrect) score++;
+
+      html += '<div class="review-item">';
+      html += '<div class="review-question">' + (i + 1) + '. ' + q.text + '</div>';
+
+      if (q.type === 'radio') {
+        q.options.forEach(opt => {
+          const isSelected = opt.value === selected;
+          const isCorrectOpt = opt.value === correctAnswer;
+          let cls = '';
+          if (isCorrectOpt) cls = 'highlight-correct';
+          else if (isSelected && !isCorrect) cls = 'highlight-wrong';
+          html += '<div class="review-answer ' + cls + '">' + opt.label + (isSelected ? ' (Your answer)' : '') + (isCorrectOpt ? ' (Correct answer)' : '') + '</div>';
+        });
+      } else {
+        html += '<div class="review-answer">Your answer: ' + (userAnswers[key] || '<em>No answer</em>') + '</div>';
+        if (!isCorrect) {
+          html += '<div class="review-answer review-correct">Correct answer: ' + correctAnswer + '</div>';
+        }
+      }
+
+      html += '<div class="review-answer ' + (isCorrect ? 'review-correct' : 'review-wrong') + '">';
+      html += isCorrect ? 'Correct' : 'Incorrect';
+      html += '</div></div>';
+    }
+
+    container.innerHTML = html;
+    document.getElementById('result').textContent = 'Score: ' + score + '/' + questions.length;
+  }
+
+  loadReview();
+</script>
+</body>
+</html>
