@@ -2,218 +2,443 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Business Communication Exam - Review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Communication Comprehensive Exam - Review</title>
 <style>
-  body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f7fa; }
-  h2 { color: #2c3e50; text-align: center; font-size: 1.5rem; }
-  #reviewContainer { max-width: 800px; margin: 0 auto; background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-  .review-item { text-align: left; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #e2e8f0; }
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #f5f7fa;
+  }
+  h2 {
+    color: #2c3e50;
+    text-align: center;
+    font-size: 1.5rem;
+  }
+  #reviewContainer {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+  .review-item {
+    text-align: left;
+    margin-bottom: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
   .review-item:last-child { border-bottom: none; }
-  .review-question { font-weight: 600; margin-bottom: 8px; color: #334155; line-height: 1.5; }
-  .review-answer { margin-top: 5px; }
-  .review-correct { color: #059669; font-weight: 600; }
-  .review-wrong { color: #dc2626; font-weight: 600; }
-  .highlight-correct { background: #d1fae5; border-color: #059669 !important; }
-  .highlight-wrong { background: #fee2e2; border-color: #dc2626 !important; }
-  #result { text-align: center; margin-bottom: 20px; font-size: 1.2rem; color: #2c3e50; }
-  .btn-back { display: block; margin: 20px auto; padding: 12px 24px; background: #6366f1; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; text-decoration: none; width: fit-content; min-height: 48px; font-size: 1rem; }
+  .review-question {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #334155;
+    line-height: 1.5;
+  }
+  .review-answer {
+    margin-top: 7px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    line-height: 1.4;
+  }
+  .review-correct {
+    color: #059669;
+    font-weight: 600;
+  }
+  .review-wrong {
+    color: #dc2626;
+    font-weight: 600;
+  }
+  .highlight-correct {
+    background: #d1fae5;
+    border: 1px solid #059669;
+  }
+  .highlight-wrong {
+    background: #fee2e2;
+    border: 1px solid #dc2626;
+  }
+  .your-answer {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+  }
+  #result {
+    text-align: center;
+    margin: 0 auto 20px;
+    max-width: 800px;
+    color: #2c3e50;
+  }
+  .score {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  .note {
+    color: #64748b;
+    font-size: .9rem;
+    margin-top: 8px;
+  }
+  .btn-back {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 24px;
+    background: #6366f1;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 48px;
+    font-size: 1rem;
+  }
   .btn-back:hover { background: #4f46e5; }
-
   @media (max-width: 600px) {
     body { padding: 10px; }
     #reviewContainer { padding: 1rem; }
-    .review-question { font-size: 0.95rem; }
-    .btn-back { padding: 10px 20px; font-size: 0.95rem; min-height: 44px; }
   }
 </style>
 </head>
 <body>
-<h2>Preliminary Exam – GEELEC 1: Business Communication</h2>
-<h2 id="result"></h2>
+
+<h2>Comprehensive Exam – GEELEC 1: Business Communication</h2>
+<div id="result"></div>
 <div id="reviewContainer"></div>
-<button class="btn-back" onclick="shuffleAndBack()">Back to Exam</button>
+<button class="btn-back" onclick="backToExam()">Back to Exam</button>
 
 <script>
-  const answers = {
-    q1: 'b', q2: 'd', q3: 'b', q4: 'c', q5: 'd',
-    q6: 'a', q7: 'c', q8: 'c', q9: 'b', q10: 'c',
-    q11: 'Metacommunication', q12: 'Gregory Bateson', q13: 'Ray Birdwhistell',
-    q14: 'Letterhead', q15: 'Semicolon', q16: 'Posture', q17: 'Encoding',
-    q18: 'Decoding', q19: 'Complimentary close', q20: 'Modified Block',
-    q21: 'T', q22: 'T', q23: 'F', q24: 'F', q25: 'F',
-    q26: 'T', q27: 'T', q28: 'F', q29: 'T', q30: 'T'
+/*
+  This review page uses the SAME 64-question bank and answer key
+  as index.html. It reads the randomized question order and answers
+  saved by index.html from localStorage.
+*/
+
+const answers = {
+  q1:'b', q2:'d', q3:'b', q4:'b', q5:'c',
+  q6:'a', q7:'a', q8:'a', q9:'a', q10:'b',
+  q11:'Metacommunication', q12:'Gregory Bateson', q13:'Ray Birdwhistell',
+  q14:'Heading', q15:'Semicolon', q16:'Posture', q17:'Encodes',
+  q18:'Decodes', q19:'Complimentary Close', q20:'Semi Block Format',
+  q21:'T', q22:'T', q23:'F', q24:'F', q25:'F',
+  q26:'T', q27:'T', q28:'F', q29:'T', q30:'T',
+  q31:'a', q32:'a', q33:'b', q34:'a', q35:'a',
+  q36:'a', q37:'a', q38:'a', q39:'a', q40:'a',
+  q41:'a', q42:'a', q43:'a', q44:'a', q45:'a',
+  q46:'a', q47:'a', q48:'a', q49:'a', q50:'a',
+  q51:'a', q52:'a', q53:'a', q54:'a', q55:'a',
+  q56:'a', q57:'b', q58:'a', q59:'b', q60:'a',
+  q61:'b', q62:'b', q63:'d', q64:'a'
+};
+
+const questions = [
+  {type:'radio',name:'q1',text:'The English word <i>communication</i> comes from the Latin word <i>communicare</i>, which means:',options:[
+    {value:'a',label:'To write formally'},{value:'b',label:'To impart, participate, or share'},
+    {value:'c',label:'To persuade'},{value:'d',label:'To organize'}]},
+  {type:'radio',name:'q2',text:'The root word <i>communis</i> means:',options:[
+    {value:'a',label:'To persuade'},{value:'b',label:'To organize'},
+    {value:'c',label:'To write formally'},{value:'d',label:'To make common or to share'}]},
+  {type:'radio',name:'q3',text:'Communication is defined as:',options:[
+    {value:'a',label:'Writing reports'},{value:'b',label:'Sharing or exchanging ideas, feelings, information, and experience'},
+    {value:'c',label:'Persuading others'},{value:'d',label:'Organizing thoughts'}]},
+  {type:'radio',name:'q4',text:'Business communication is the act of sharing information between:',options:[
+    {value:'a',label:'Only managers'},{value:'b',label:'People within and outside the organization'},
+    {value:'c',label:'Only customers'},{value:'d',label:'Only investors'}]},
+  {type:'radio',name:'q5',text:'Who defined business communication as “administrative communication involving transmission and accurate replication of ideas ensured by feedback”?',options:[
+    {value:'a',label:'Gregory Bateson'},{value:'b',label:'Ray Birdwhistell'},
+    {value:'c',label:'William G. Scott'},{value:'d',label:'Northern Michigan University'}]},
+  {type:'radio',name:'q6',text:'Which refers to the sender’s ability to transmit ideas accurately?',options:[
+    {value:'a',label:'Sender’s ability to transmit ideas accurately'},{value:'b',label:'Receiver’s ability to decode messages'},
+    {value:'c',label:'Feedback from the receiver'},{value:'d',label:'Communication noise'}]},
+  {type:'radio',name:'q7',text:'What type of communication occurs across departments or among peers at the same organizational level?',options:[
+    {value:'a',label:'Horizontal communication'},{value:'b',label:'Downward communication'},
+    {value:'c',label:'Upward communication'},{value:'d',label:'External communication'}]},
+  {type:'radio',name:'q8',text:'Effective business letters must be:',options:[
+    {value:'a',label:'Coherent, complete, concise, concrete, correct, courteous, reader-focused'},
+    {value:'b',label:'Flowery and long'},{value:'c',label:'Persuasive only'},{value:'d',label:'Informal'}]},
+  {type:'radio',name:'q9',text:'Which punctuation mark is commonly used to introduce a list?',options:[
+    {value:'a',label:'Colon'},{value:'b',label:'Semicolon'},{value:'c',label:'Apostrophe'},{value:'d',label:'Period'}]},
+  {type:'radio',name:'q10',text:'Communication involving suppliers, customers, and investors is known as:',options:[
+    {value:'a',label:'Internal communication'},{value:'b',label:'External communication'},
+    {value:'c',label:'Horizontal communication'},{value:'d',label:'Downward communication'}]},
+
+  {type:'text',name:'q11',text:'Type of communication that provides context for the content being discussed.'},
+  {type:'text',name:'q12',text:'Anthropologist who introduced metacommunication.'},
+  {type:'text',name:'q13',text:'Founder of kinesics communication.'},
+  {type:'text',name:'q14',text:'Part of a business letter with return address and date.'},
+  {type:'text',name:'q15',text:'Punctuation mark separating clauses without conjunction.'},
+  {type:'text',name:'q16',text:'Sitting/standing/slouching conveys information about status, self-image, attitudes, emotional state. This is called:'},
+  {type:'text',name:'q17',text:'Communication element converting ideas into symbols.'},
+  {type:'text',name:'q18',text:'Communication element interpreting the message.'},
+  {type:'text',name:'q19',text:'Short polite remark ending a business letter.'},
+  {type:'text',name:'q20',text:'The business letter format where paragraphs are indented.'},
+
+  {type:'radio',name:'q21',text:'Kinesics refers to body language.',options:[{value:'T',label:'True'},{value:'F',label:'False'}]},
+  {type:'radio',name:'q22',text:'Effective communication leads to higher productivity.',options:[{value:'T',label:'True'},{value:'F',label:'False'}]},
+  {type:'radio',name:'q23',text:'Flowery language is encouraged in business writing.',options:[{value:'T',label:'True'},{value:'F',label:'False'}]},
+  {type:'radio',name:'q24',text:'Proofreading should be done before editing.',options:[{value:'T',label:'True'},{value:'F',label:'False'}]},
+  {type:'radio',name:'q25',text:'Titles that follow names are always capitalized.',options:[{value:'T',label:'True'},{value:'F',label:'False'}]},
+  {type:'radio',name:'q26',text:'Eye contact indicates attention, persuasion, emotion.',options:[{value:'T',label:'True'},{value:'F',label:'False'}]},
+  {type:'radio',name:'q27',text:'Errors in spelling/grammar obscure meaning.',options:[{value:'T',label:'True'},{value:'F',label:'False'}]},
+  {type:'radio',name:'q28',text:'“You Attitude” emphasizes the sender.',options:[{value:'T',label:'True'},{value:'F',label:'False'}]},
+  {type:'radio',name:'q29',text:'Downward communication involves instructions from superiors.',options:[{value:'T',label:'True'},{value:'F',label:'False'}]},
+  {type:'radio',name:'q30',text:'Culture affects interpretation of kinesics communication.',options:[{value:'T',label:'True'},{value:'F',label:'False'}]},
+
+  {type:'radio',name:'q31',text:'Effective business letters must be:',options:[
+    {value:'a',label:'Coherent, complete, concise, concrete, correct, courteous, reader-focused'},
+    {value:'b',label:'Flowery and long'},{value:'c',label:'Persuasive only'},{value:'d',label:'Informal'}]},
+  {type:'radio',name:'q32',text:'The heading of a business letter contains:',options:[
+    {value:'a',label:'Return address and date'},{value:'b',label:'Salutation'},
+    {value:'c',label:'Complimentary close'},{value:'d',label:'Signature line'}]},
+  {type:'radio',name:'q33',text:'The salutation in a business letter is always:',options:[
+    {value:'a',label:'Informal'},{value:'b',label:'Formal, ending with a colon'},
+    {value:'c',label:'Optional'},{value:'d',label:'None of the above'}]},
+  {type:'radio',name:'q34',text:'The complimentary close is:',options:[
+    {value:'a',label:'A short polite remark ending the letter'},{value:'b',label:'The heading'},
+    {value:'c',label:'The salutation'},{value:'d',label:'The signature line'}]},
+  {type:'radio',name:'q35',text:'The signature line includes:',options:[
+    {value:'a',label:'Sender’s name and title'},{value:'b',label:'Receiver’s name'},
+    {value:'c',label:'Date only'},{value:'d',label:'None of the above'}]},
+  {type:'radio',name:'q36',text:'Full Block Format aligns:',options:[
+    {value:'a',label:'All parts to the left, no indentations'},{value:'b',label:'Sender’s address to the right'},
+    {value:'c',label:'Indented paragraphs'},{value:'d',label:'Subject line instead of salutation'}]},
+  {type:'radio',name:'q37',text:'Modified Block Format aligns:',options:[
+    {value:'a',label:'Sender’s address to the right'},{value:'b',label:'All parts to the left'},
+    {value:'c',label:'Indented paragraphs'},{value:'d',label:'Subject line instead of salutation'}]},
+  {type:'radio',name:'q38',text:'Semi Block Format uses:',options:[
+    {value:'a',label:'Indented paragraphs'},{value:'b',label:'All parts to the left'},
+    {value:'c',label:'Sender’s address to the right'},{value:'d',label:'Subject line instead of salutation'}]},
+  {type:'radio',name:'q39',text:'Simplified Form uses:',options:[
+    {value:'a',label:'Subject line instead of salutation'},{value:'b',label:'Indented paragraphs'},
+    {value:'c',label:'Sender’s address to the right'},{value:'d',label:'All parts to the left'}]},
+  {type:'radio',name:'q40',text:'Editing focuses on:',options:[
+    {value:'a',label:'Content, structure, clarity, style, citations'},{value:'b',label:'Spelling only'},
+    {value:'c',label:'Grammar only'},{value:'d',label:'None of the above'}]},
+  {type:'radio',name:'q41',text:'Proofreading focuses on:',options:[
+    {value:'a',label:'Surface errors like spelling and grammar'},{value:'b',label:'Content only'},
+    {value:'c',label:'Structure only'},{value:'d',label:'None of the above'}]},
+  {type:'radio',name:'q42',text:'One proofreading technique is:',options:[
+    {value:'a',label:'Reading aloud'},{value:'b',label:'Ignoring errors'},
+    {value:'c',label:'Skipping text'},{value:'d',label:'None of the above'}]},
+  {type:'radio',name:'q43',text:'Another proofreading technique is:',options:[
+    {value:'a',label:'Reading text backwards'},{value:'b',label:'Reading silently only'},
+    {value:'c',label:'Skipping words'},{value:'d',label:'None of the above'}]},
+  {type:'radio',name:'q44',text:'A major weakness is:',options:[
+    {value:'a',label:'No clear objective'},{value:'b',label:'Clear objective'},
+    {value:'c',label:'Conciseness'},{value:'d',label:'Correctness'}]},
+  {type:'radio',name:'q45',text:'Another weakness is:',options:[
+    {value:'a',label:'Lack of planning'},{value:'b',label:'Proper planning'},
+    {value:'c',label:'Correctness'},{value:'d',label:'Conciseness'}]},
+  {type:'radio',name:'q46',text:'Flowery language is discouraged because:',options:[
+    {value:'a',label:'Readers prefer conciseness'},{value:'b',label:'It impresses readers'},
+    {value:'c',label:'It is persuasive'},{value:'d',label:'It adds beauty'}]},
+  {type:'radio',name:'q47',text:'Inappropriate tone can:',options:[
+    {value:'a',label:'Cause offense or reduce effectiveness'},{value:'b',label:'Improve clarity'},
+    {value:'c',label:'Increase persuasion'},{value:'d',label:'Make writing more formal'}]},
+  {type:'radio',name:'q48',text:'A period is used to:',options:[
+    {value:'a',label:'Mark the end of a sentence'},{value:'b',label:'Indicate a pause only'},
+    {value:'c',label:'Show possession'},{value:'d',label:'Express strong emotion'}]},
+  {type:'radio',name:'q49',text:'A question mark is used to:',options:[
+    {value:'a',label:'Indicate an interrogatory remark'},{value:'b',label:'End a declarative sentence'},
+    {value:'c',label:'Express strong emotion'},{value:'d',label:'Show omission'}]},
+  {type:'radio',name:'q50',text:'An exclamation mark is used to:',options:[
+    {value:'a',label:'Express strong emotions'},{value:'b',label:'Indicate a pause'},
+    {value:'c',label:'End a declarative sentence'},{value:'d',label:'Show possession'}]},
+  {type:'radio',name:'q51',text:'An apostrophe is used to:',options:[
+    {value:'a',label:'Indicate possession or omission'},{value:'b',label:'End a sentence'},
+    {value:'c',label:'Express strong emotion'},{value:'d',label:'Separate clauses'}]},
+  {type:'radio',name:'q52',text:'Brackets are used to:',options:[
+    {value:'a',label:'Enclose comments or explanations'},{value:'b',label:'End a sentence'},
+    {value:'c',label:'Express strong emotion'},{value:'d',label:'Indicate possession'}]},
+  {type:'radio',name:'q53',text:'A comma is used to:',options:[
+    {value:'a',label:'Separate words, clauses, or quotations'},{value:'b',label:'End a sentence'},
+    {value:'c',label:'Express strong emotion'},{value:'d',label:'Indicate possession'}]},
+  {type:'radio',name:'q54',text:'A colon is used to:',options:[
+    {value:'a',label:'Introduce a list, appositive, or quotation'},{value:'b',label:'End a sentence'},
+    {value:'c',label:'Express strong emotion'},{value:'d',label:'Indicate possession'}]},
+  {type:'radio',name:'q55',text:'A semicolon is used to:',options:[
+    {value:'a',label:'Separate clauses or complex series'},{value:'b',label:'End a sentence'},
+    {value:'c',label:'Express strong emotion'},{value:'d',label:'Indicate possession'}]},
+  {type:'radio',name:'q56',text:'Quotation marks are used to:',options:[
+    {value:'a',label:'Enclose direct quotations or titles'},{value:'b',label:'End a sentence'},
+    {value:'c',label:'Express strong emotion'},{value:'d',label:'Indicate possession'}]},
+  {type:'radio',name:'q57',text:'Which of the following should be capitalized?',options:[
+    {value:'a',label:'Common nouns'},{value:'b',label:'Adjectives referring to specific names'},
+    {value:'c',label:'Ordinary adjectives'},{value:'d',label:'Generic terms'}]},
+  {type:'radio',name:'q58',text:'Which descriptive names should be capitalized because they substitute for proper names?',options:[
+    {value:'a',label:'Descriptive names that substitute for proper names'},{value:'b',label:'Any nickname you invent'},
+    {value:'c',label:'Common phrases'},{value:'d',label:'Generic descriptions'}]},
+  {type:'radio',name:'q59',text:'Which of the following must be capitalized?',options:[
+    {value:'a',label:'Generic products'},{value:'b',label:'Brand names and trademarked names'},
+    {value:'c',label:'Everyday items'},{value:'d',label:'Common categories'}]},
+  {type:'radio',name:'q60',text:'Which of the following should be capitalized when followed by a number or letter?',options:[
+    {value:'a',label:'Words followed by a number or letter'},{value:'b',label:'Any random word with a number'},
+    {value:'c',label:'Common nouns with numbers'},{value:'d',label:'None of the above'}]},
+  {type:'radio',name:'q61',text:'Titles should be capitalized when they:',options:[
+    {value:'a',label:'Always follow names'},{value:'b',label:'Precede names'},
+    {value:'c',label:'Are used in informal writing only'},{value:'d',label:'Never appear in sentences'}]},
+  {type:'radio',name:'q62',text:'Family relationship names are capitalized unless:',options:[
+    {value:'a',label:'They are used in a sentence'},{value:'b',label:'They are preceded by a possessive pronoun'},
+    {value:'c',label:'They are written in lowercase intentionally'},{value:'d',label:'They are used in informal writing'}]},
+  {type:'radio',name:'q63',text:'In multi-word titles, which words are NOT capitalized?',options:[
+    {value:'a',label:'Articles'},{value:'b',label:'Conjunctions'},
+    {value:'c',label:'Short prepositions'},{value:'d',label:'All of the above'}]},
+  {type:'radio',name:'q64',text:'Classes, degrees, or seasons should NOT be capitalized unless:',options:[
+    {value:'a',label:'They appear at the beginning of a sentence or headline'},{value:'b',label:'They are used in informal writing'},
+    {value:'c',label:'They are part of a quotation'},{value:'d',label:'They follow a proper noun'}]}
+];
+
+const displayAnswers = {
+  q11:'Metacommunication',
+  q12:'Gregory Bateson',
+  q13:'Ray Birdwhistell',
+  q14:'Heading',
+  q15:'Semicolon',
+  q16:'Posture',
+  q17:'Encodes',
+  q18:'Decodes',
+  q19:'Complimentary Close',
+  q20:'Semi Block Format'
+};
+
+function normalizeAnswer(value) {
+  return String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[.,!?]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+function isCorrectAnswer(questionName, userAnswer) {
+  const correct = answers[questionName];
+
+  // Multiple-choice / True-False answers
+  if (['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10',
+       'q21','q22','q23','q24','q25','q26','q27','q28','q29','q30',
+       'q31','q32','q33','q34','q35','q36','q37','q38','q39','q40',
+       'q41','q42','q43','q44','q45','q46','q47','q48','q49','q50',
+       'q51','q52','q53','q54','q55','q56','q57','q58','q59','q60',
+       'q61','q62','q63','q64'].includes(questionName)) {
+    return String(userAnswer) === String(correct);
+  }
+
+  // Identification answers: accept the exact answer and reasonable
+  // equivalents used by the updated answer key.
+  const user = normalizeAnswer(userAnswer);
+  const correctText = normalizeAnswer(correct);
+
+  if (user === correctText) return true;
+
+  const aliases = {
+    q11: ['metacommunication'],
+    q12: ['gregory bateson', 'bateson'],
+    q13: ['ray birdwhistell', 'birdwhistell'],
+    q14: ['heading'],
+    q15: ['semicolon', 'semi-colon'],
+    q16: ['posture'],
+    q17: ['encodes', 'encoder', 'encoding'],
+    q18: ['decodes', 'decoder', 'decoding'],
+    q19: ['complimentary close', 'complimentary closing'],
+    q20: ['semi block format', 'semi-block format', 'semi block']
   };
 
-  const questions = [
-    { type: 'radio', name: 'q1', text: 'The Latin word <i>communicare</i> means:', options: [
-      { value: 'b', label: 'To impart or share' },
-      { value: 'a', label: 'To write formally' },
-      { value: 'c', label: 'To persuade' },
-      { value: 'd', label: 'To organize' }
-    ]},
-    { type: 'radio', name: 'q2', text: 'Which of the following is NOT a component of the communication process?', options: [
-      { value: 'd', label: 'Planning' },
-      { value: 'a', label: 'Sender' },
-      { value: 'b', label: 'Channel' },
-      { value: 'c', label: 'Feedback' }
-    ]},
-    { type: 'radio', name: 'q3', text: 'Upward communication refers to:', options: [
-      { value: 'b', label: 'Feedback from subordinates to superiors' },
-      { value: 'a', label: 'Instructions from managers to employees' },
-      { value: 'c', label: 'Communication across departments' },
-      { value: 'd', label: 'External communication with clients' }
-    ]},
-    { type: 'radio', name: 'q4', text: 'Who defined business communication as “administrative communication involving transmission and accurate replication of ideas ensured by feedback”?', options: [
-      { value: 'c', label: 'William G. Scott' },
-      { value: 'a', label: 'Gregory Bateson' },
-      { value: 'b', label: 'Ray Birdwhistell' },
-      { value: 'd', label: 'Northern Michigan University' }
-    ]},
-    { type: 'radio', name: 'q5', text: 'Which business letter format uses a subject line instead of a salutation?', options: [
-      { value: 'd', label: 'Simplified Form' },
-      { value: 'a', label: 'Full Block' },
-      { value: 'b', label: 'Modified Block' },
-      { value: 'c', label: 'Semi Block' }
-    ]},
-    { type: 'radio', name: 'q6', text: 'Which of the following is a benefit of effective communication?', options: [
-      { value: 'a', label: 'Higher productivity' },
-      { value: 'b', label: 'More workplace conflicts' },
-      { value: 'c', label: 'Lower morale' },
-      { value: 'd', label: 'Poor coordination' }
-    ]},
-    { type: 'radio', name: 'q7', text: 'Which type of communication occurs across departments or peers of equal rank?', options: [
-      { value: 'c', label: 'Horizontal' },
-      { value: 'a', label: 'Upward' },
-      { value: 'b', label: 'Downward' },
-      { value: 'd', label: 'External' }
-    ]},
-    { type: 'radio', name: 'q8', text: 'Which of the following is NOT a characteristic of effective business letters?', options: [
-      { value: 'c', label: 'Flowery' },
-      { value: 'a', label: 'Coherent' },
-      { value: 'b', label: 'Concise' },
-      { value: 'd', label: 'Courteous' }
-    ]},
-    { type: 'radio', name: 'q9', text: 'Which punctuation mark is used to introduce a list?', options: [
-      { value: 'b', label: 'Colon' },
-      { value: 'a', label: 'Semicolon' },
-      { value: 'c', label: 'Comma' },
-      { value: 'd', label: 'Apostrophe' }
-    ]},
-    { type: 'radio', name: 'q10', text: 'Which communication type involves suppliers, customers, and investors?', options: [
-      { value: 'c', label: 'External' },
-      { value: 'a', label: 'Upward' },
-      { value: 'b', label: 'Downward' },
-      { value: 'd', label: 'Crosswise' }
-    ]},
-    { type: 'text', name: 'q11', text: 'Type of communication that comments on or provides context for the content being discussed.' },
-    { type: 'text', name: 'q12', text: 'Anthropologist who introduced the concept of “metacommunication.”' },
-    { type: 'text', name: 'q13', text: 'Founder of kinesics communication.' },
-    { type: 'text', name: 'q14', text: 'The part of a business letter that contains the return address and date.' },
-    { type: 'text', name: 'q15', text: 'The punctuation mark used to separate clauses of a compound sentence when not connected by a conjunction.' },
-    { type: 'text', name: 'q16', text: 'The way you sit, stand, or slouch that conveys information about your status or emotions.' },
-    { type: 'text', name: 'q17', text: 'The communication element that involves converting ideas into symbols or words.' },
-    { type: 'text', name: 'q18', text: 'The communication element that involves interpreting the message.' },
-    { type: 'text', name: 'q19', text: 'The short polite remark that ends a business letter.' },
-    { type: 'text', name: 'q20', text: 'The business letter format where paragraphs are indented.' },
-    { type: 'radio', name: 'q21', text: 'Kinesics communication is also popularly known as “body language.”', options: [
-      { value: 'T', label: 'True' },
-      { value: 'F', label: 'False' }
-    ]},
-    { type: 'radio', name: 'q22', text: 'Effective communication leads to higher productivity and better decision-making.', options: [
-      { value: 'T', label: 'True' },
-      { value: 'F', label: 'False' }
-    ]},
-    { type: 'radio', name: 'q23', text: 'Flowery language is encouraged in business writing to impress readers.', options: [
-      { value: 'F', label: 'False' },
-      { value: 'T', label: 'True' }
-    ]},
-    { type: 'radio', name: 'q24', text: 'Proofreading should be done before editing.', options: [
-      { value: 'F', label: 'False' },
-      { value: 'T', label: 'True' }
-    ]},
-    { type: 'radio', name: 'q25', text: 'Titles that follow names are always capitalized.', options: [
-      { value: 'F', label: 'False' },
-      { value: 'T', label: 'True' }
-    ]},
-    { type: 'radio', name: 'q26', text: 'Eye contact can indicate attention, persuasion, and emotional state.', options: [
-      { value: 'T', label: 'True' },
-      { value: 'F', label: 'False' }
-    ]},
-    { type: 'radio', name: 'q27', text: 'Errors in spelling and grammar can obscure meaning and cause misunderstanding.', options: [
-      { value: 'T', label: 'True' },
-      { value: 'F', label: 'False' }
-    ]},
-    { type: 'radio', name: 'q28', text: 'The “You Attitude” emphasizes the sender rather than the reader.', options: [
-      { value: 'F', label: 'False' },
-      { value: 'T', label: 'True' }
-    ]},
-    { type: 'radio', name: 'q29', text: 'Downward communication usually involves instructions from superiors to subordinates.', options: [
-      { value: 'T', label: 'True' },
-      { value: 'F', label: 'False' }
-    ]},
-    { type: 'radio', name: 'q30', text: 'Culture can affect the interpretation of kinesics communication.', options: [
-      { value: 'T', label: 'True' },
-      { value: 'F', label: 'False' }
-    ]}
-  ];
+  return (aliases[questionName] || []).some(alias =>
+    normalizeAnswer(alias) === user
+  );
+}
 
-  function shuffleArray(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
+function getQuestion(questionName) {
+  return questions.find(q => q.name === questionName);
+}
 
-  function shuffleAndBack() {
-    localStorage.setItem('shuffleOnBack', '1');
-    window.location.href = 'index.html';
-  }
+function optionLabel(question, value) {
+  if (!question.options) return value;
+  const option = question.options.find(opt => opt.value === value);
+  return option ? option.label : value;
+}
 
-  function loadReview() {
-    const userAnswers = JSON.parse(localStorage.getItem('examAnswers') || '{}');
-    let score = 0;
-    const container = document.getElementById('reviewContainer');
-    let html = '';
+function renderReview() {
+  const savedAnswers = JSON.parse(localStorage.getItem('examAnswers') || '{}');
+  const savedOrder = JSON.parse(localStorage.getItem('examQuestionOrder') || '[]');
 
-    for (let i = 0; i < questions.length; i++) {
-      const key = questions[i].name;
-      const q = questions[i];
-      const correctAnswer = answers[key];
-      const selected = (userAnswers[key] || '').toLowerCase();
-      const isCorrect = selected === correctAnswer.toLowerCase();
-      if (isCorrect) score++;
+  // The index.html saves the randomized order. If it is unavailable,
+  // fall back to the complete 64-question order.
+  const order = savedOrder.length
+    ? savedOrder
+    : questions.map(q => q.name);
 
-      html += '<div class="review-item">';
-      html += '<div class="review-question">' + (i + 1) + '. ' + q.text + '</div>';
+  let score = 0;
+  let html = '';
 
-      if (q.type === 'radio') {
-        q.options.forEach(opt => {
-          const isSelected = opt.value === selected;
-          const isCorrectOpt = opt.value === correctAnswer;
-          let cls = '';
-          if (isCorrectOpt) cls = 'highlight-correct';
-          else if (isSelected && !isCorrect) cls = 'highlight-wrong';
-          html += '<div class="review-answer ' + cls + '">' + opt.label + (isSelected ? ' (Your answer)' : '') + (isCorrectOpt ? ' (Correct answer)' : '') + '</div>';
-        });
-      } else {
-        html += '<div class="review-answer">Your answer: ' + (userAnswers[key] || '<em>No answer</em>') + '</div>';
-        if (!isCorrect) {
-          html += '<div class="review-answer review-correct">Correct answer: ' + correctAnswer + '</div>';
+  order.forEach((questionName, position) => {
+    const question = getQuestion(questionName);
+    if (!question) return;
+
+    const userAnswer = savedAnswers[questionName] || '';
+    const correct = isCorrectAnswer(questionName, userAnswer);
+
+    if (correct) score++;
+
+    html += '<div class="review-item">';
+    html += '<div class="review-question">' +
+            (position + 1) + '. ' + question.text +
+            '</div>';
+
+    if (question.type === 'radio') {
+      question.options.forEach(option => {
+        const isCorrectOption = String(option.value) === String(answers[questionName]);
+        const isUserOption = String(option.value) === String(userAnswer);
+
+        let classes = 'review-answer';
+        if (isCorrectOption) {
+          classes += ' highlight-correct';
+        } else if (isUserOption && !correct) {
+          classes += ' highlight-wrong';
         }
-      }
 
-      html += '<div class="review-answer ' + (isCorrect ? 'review-correct' : 'review-wrong') + '">';
-      html += isCorrect ? 'Correct' : 'Incorrect';
-      html += '</div></div>';
+        html += '<div class="' + classes + '">' +
+          option.label +
+          (isUserOption ? ' <strong>— Your answer</strong>' : '') +
+          (isCorrectOption ? ' <strong>— Correct answer</strong>' : '') +
+          '</div>';
+      });
+    } else {
+      html += '<div class="review-answer your-answer">' +
+              '<strong>Your answer:</strong> ' +
+              (userAnswer || '<em>No answer</em>') +
+              '</div>';
+
+      if (!correct) {
+        html += '<div class="review-answer highlight-correct">' +
+                '<strong>Correct answer:</strong> ' +
+                (displayAnswers[questionName] || answers[questionName]) +
+                '</div>';
+      }
     }
 
-    container.innerHTML = html;
-    document.getElementById('result').textContent = 'Score: ' + score + '/' + questions.length;
-  }
+    html += '<div class="review-answer ' +
+            (correct ? 'review-correct' : 'review-wrong') +
+            '">' +
+            (correct ? '✓ Correct' : '✗ Incorrect') +
+            '</div>';
 
-  loadReview();
+    html += '</div>';
+  });
+
+  const total = order.length;
+  const percentage = total ? ((score / total) * 100).toFixed(2) : '0.00';
+
+  document.getElementById('result').innerHTML =
+    '<div class="score">Score: ' + score + '/' + total +
+    ' (' + percentage + '%)</div>' +
+    '<div class="note">Reviewing all 64 questions from the updated exam.</div>';
+
+  document.getElementById('reviewContainer').innerHTML = html;
+}
+
+function backToExam() {
+  window.location.href = 'index.html';
+}
+
+renderReview();
 </script>
 </body>
 </html>
